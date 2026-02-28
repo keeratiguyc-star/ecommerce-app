@@ -1,26 +1,70 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+body {
+  margin: 0;
+  background-image: linear-gradient(to bottom, #f1e9dd, #ffffff);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+.bg-thai-diamond {
+  background-color: #8f6e55;
+
+  background-image:
+    /* vignette */
+    radial-gradient(
+      ellipse at center,
+      rgba(255,255,255,0.06) 0%,
+      rgba(0,0,0,0.25) 70%,
+      rgba(0,0,0,0.4) 100%
+    ),
+
+    /* diamond pattern */
+    linear-gradient(45deg,
+      rgba(255,255,255,0.06) 25%,
+      transparent 25%,
+      transparent 75%,
+      rgba(255,255,255,0.06) 75%
+    ),
+    linear-gradient(-45deg,
+      rgba(255,255,255,0.06) 25%,
+      transparent 25%,
+      transparent 75%,
+      rgba(255,255,255,0.06) 75%
+    );
+
+  background-size:
+    100% 100%,
+    64px 64px,
+    64px 64px;
+
+  background-position:
+    center,
+    0 0,
+    32px 32px;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/* globals.css */
+@keyframes scaleIn {
+  from {
+    transform: scale(0.9);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+.animate-scaleIn {
+  animation: scaleIn 0.2s ease-out;
+}
+
+@keyframes slide-in {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
